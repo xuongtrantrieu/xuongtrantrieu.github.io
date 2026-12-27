@@ -1,0 +1,206 @@
+/* Palette: change these and the whole site follows, pixel art included.
+   First the light theme, then the dark one. js/theme.js puts data-theme on the page. */
+:root{
+  --bg:#a5cff9;      /* page: sky blue */
+  --panel:#ffffff;   /* white sections and cards */
+  --haze:#cfe3fb;    /* pale: card shadows on white */
+  --dim:#7db3f0;     /* lines */
+  --dusk:#3f7fcf;    /* block shadows on the page */
+  --mid:#0969da;     /* main color */
+  --green:#0a4a94;   /* accent text: dates, results (an old name, the color is blue) */
+  --bright:#0550ae;  /* links */
+  --ink:#0d1117;     /* text, and fills that stand out */
+  --red:#ff8a7a; --yellow:#ffd34d; --cyan:#a7ecf0;   /* card labels */
+  /* The same in both themes: the pixel art, text on colored labels */
+  --black:#0d1117; --white:#ffffff; --ice:#cfe3fb; --sky:#7db3f0; --steel:#3f7fcf; --blue:#0969da; --navy:#0550ae;
+  --grass:#8bdc74; --leaf:#2f9d4c; --soil:#8a5b38; --wood:#c98a52; --floor:#f1d7a4;
+  --parcel:#dca566; --tape:#fff0cf; --skin:#ffd9b0; --shirt:#ff7a59; --cat:#f59a4a;
+  --display:"Handjet","Courier New",monospace;
+  --body:"Figtree",system-ui,sans-serif;
+  --px:4px;          /* size of one "pixel" in borders and art */
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#1a2b49;      /* night blue, not black */
+  --panel:#233a60;
+  --haze:#2f4b79;
+  --dim:#4f79b5;
+  --dusk:#0f1a2f;
+  --mid:#72b3ff;
+  --green:#a9cdfb;
+  --bright:#9ac7ff;
+  --ink:#edf4fd;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(64px,8.6vw,108px);font-weight:700;line-height:.85}
+h2{font-size:54px;font-weight:700}
+h3{font-size:36px}
+p{margin:0;max-width:66ch}
+ul{margin:0;padding:0;list-style:none}
+a{color:var(--bright);text-underline-offset:4px;text-decoration-thickness:2px}
+a:hover{background:var(--ink);color:var(--panel)}
+:focus-visible{outline:var(--px) solid var(--ink);outline-offset:var(--px)}
+canvas{display:block;image-rendering:pixelated}
+
+.band{padding:56px max(5vw,16px)}
+.band>*{max-width:1160px;margin-inline:auto}
+.panel{background:var(--panel)}
+
+/* Header, shared by every page */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding:12px max(5vw,16px)}
+.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font:600 26px var(--display);text-decoration:none}
+.top .home{margin-left:-14px}
+.top a:not(:hover){color:var(--ink)}
+.top nav{display:flex;flex-wrap:wrap;margin-right:-14px}
+.top a[aria-current]{background:var(--ink);color:var(--panel)}
+/* Theme switch: a moon in the light theme, a sun in the dark one */
+#theme{width:44px;height:44px;margin-left:6px;padding:10px;border:0;background:none;color:var(--ink);cursor:pointer}
+#theme:hover{background:var(--ink);color:var(--panel)}
+#theme[hidden]{display:none}
+#theme svg{display:block;width:24px;height:24px;fill:currentColor}
+:root:not([data-theme=dark]) #theme .sun,:root[data-theme=dark] #theme .moon{display:none}
+
+/* Block edge: a stepped side to the lower right, in the color --e */
+.btn,.list li{box-shadow:4px 4px 0 var(--e),8px 8px 0 var(--e)}
+
+/* Button: a block that sinks when pressed */
+.btn{--e:var(--dusk);display:inline-flex;align-items:center;min-height:52px;padding:0 24px;font:600 28px var(--display);text-decoration:none;background:var(--ink);color:var(--panel)}
+.btn.alt{background:var(--panel);color:var(--ink)}
+.btn:hover{background:var(--bright);color:var(--panel)}
+.btn:active{translate:4px 4px;box-shadow:4px 4px 0 var(--e)}
+.row{display:flex;flex-wrap:wrap;gap:20px}
+
+/* Home */
+.hero{padding-top:16px}
+.hero>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 40px;align-items:center}
+.intro{display:grid;gap:16px;justify-items:start}
+.intro h1{margin-bottom:8px}
+.intro .role{font-size:20px;font-weight:600}
+/* The island. js/pixel.js places the click targets and the speech bubble on it */
+.scene{position:relative}
+.scene canvas{width:100%;height:auto;aspect-ratio:200/164}
+.scene button{position:absolute;translate:-50% -50%;min-width:44px;min-height:44px;padding:0;border:0;background:none;cursor:pointer}
+#say{position:absolute;translate:-50% 0;width:max-content;max-width:200px;padding:6px 14px 8px;background:var(--ink);color:var(--panel);font:600 22px/1.05 var(--display);pointer-events:none}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 48px}
+.list{display:grid;gap:28px}
+.list p{margin-top:6px}
+.list li{--e:var(--dim);background:var(--haze);padding:22px 24px 26px;margin-right:8px}
+
+/* CV */
+.cvhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.cvhead p{margin-top:10px}
+.cvhead h1{font-size:clamp(60px,7.4vw,92px)}
+.cvhead .role{font-size:22px;font-weight:600}
+.facts a,.facts span{display:flex;align-items:center;min-height:32px;overflow-wrap:anywhere;width:fit-content}
+/* Folded rows: one line each, a small plus or minus when there is more to read */
+.folds{margin-top:24px}
+.fold{border-top:var(--px) solid var(--dim)}
+.fold>summary,.fold>div{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.6fr);gap:2px 32px;align-items:center;min-height:56px;padding:10px 0 10px 36px}
+.fold>summary{position:relative;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before,.fold>summary::after{content:"";position:absolute;left:4px;top:50%;width:16px;height:4px;margin-top:-2px;background:var(--green)}
+.fold>summary::after{rotate:90deg}
+.fold[open]>summary::after{display:none}
+.fold>summary:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.fold summary>b,.fold>div>b{font-size:28px;font-family:var(--display);line-height:1.05}
+.fold>p{padding:0 0 20px 36px}
+.panel>.fold{margin-top:36px}
+.panel>.fold>summary{grid-template-columns:minmax(0,1fr)}
+.fold .work{margin:0 0 0 36px}
+@media(max-width:700px){.fold>summary,.fold>div{grid-template-columns:minmax(0,1fr)}}
+@media print{.fold::details-content{content-visibility:visible;block-size:auto}.fold>summary::before,.fold>summary::after{display:none}}
+/* Month board: a column per year, a row per month, one key per month in the color of the job */
+.career{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:start;margin-top:136px;padding:28px;background:var(--panel);box-shadow:4px 4px 0 var(--dusk),8px 8px 0 var(--dusk)}
+.keys{display:grid;grid-template-columns:18px repeat(var(--years,15),minmax(0,1fr));gap:6px;margin-top:16px}
+.keys i{aspect-ratio:1;background:var(--c);box-shadow:inset 0 -5px 0 color-mix(in srgb,var(--black) 25%,transparent),inset 0 3px 0 color-mix(in srgb,var(--white) 45%,transparent)}
+.keys .off{background:none;box-shadow:inset 0 0 0 2px var(--haze)}
+.keys .low{opacity:.2}
+.keys span{align-self:center;font-size:13px}
+.keys .year{text-align:center}
+.keys u{text-decoration:none}
+.career ol{list-style:none;margin:0;padding:0}
+.career a,.company>p{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:9px 8px 9px 28px;color:var(--ink);font-size:15px;line-height:1.4;text-decoration:none}
+.career>ol>li+li{border-top:2px solid var(--dim)}
+.career a::before{content:"";position:absolute;left:4px;top:13px;width:16px;height:16px;background:var(--c)}
+.career a:hover{background:var(--haze)}
+.career b{font:600 25px/1.05 var(--display)}
+.career .long{grid-area:1/2;color:var(--bright);font:600 23px/1.1 var(--display);text-align:right}
+.career .dates{grid-column:2;text-align:right}
+/* One company, two positions: its name on top, the positions joined by a line below */
+.company>p{max-width:none;padding-left:4px}
+.company>p b{font-size:30px}
+.company>p span:last-child{grid-column:1/-1}
+.company ol{margin:0 0 8px 4px!important;border-left:var(--px) solid var(--mid)}
+.company a{padding-left:36px}
+.company a::before{left:12px}
+#climber{position:absolute;right:28px;bottom:100%;width:60px;height:108px;margin-bottom:-6px}
+.when .long{display:block;color:var(--ink);font-weight:400}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:12px 48px;padding-block:32px;border-top:var(--px) solid var(--dim)}
+.job:first-of-type{margin-top:28px}
+.job:last-child{padding-bottom:0}
+.when{color:var(--green);font-weight:600}
+.job>div>p{margin-top:8px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 32px;margin-top:22px}
+.projects p{margin-top:6px}
+/* Everything fixed and designed: title, what I did, how it ended */
+.work{margin-top:14px}
+.work li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 10em;gap:4px 32px;padding:14px 0;border-top:2px solid var(--dim)}
+.work b{font-weight:600}
+.state{color:var(--green);font-size:15px;font-weight:600}
+.sub{margin-top:48px}
+.sub+h4{margin-top:24px}
+h4{font:600 30px/1 var(--display);margin:36px 0 0}
+/* The three highlights: blocks side by side, each with its result on a colored label */
+.top3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:28px}
+.top3 li{--label:var(--red);display:flex;flex-direction:column;padding-top:0}
+.top3 li:nth-child(2){--label:var(--yellow)}
+.top3 li:nth-child(3){--label:var(--cyan)}
+.top3 .state{order:-1;max-width:none;margin:0 -24px 20px;padding:10px 24px;background:var(--label);color:var(--black);font:600 24px/1.2 var(--display)}
+.projects b,.list b{font:600 30px/1.05 var(--display);display:block}
+/* Short lines with a square pixel bullet */
+.dots{display:grid;gap:8px;max-width:66ch;margin-top:10px}
+.dots li{position:relative;padding-left:20px}
+.dots li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;background:var(--green)}
+.dots.big{margin:0;font-size:18px}
+/* The line above the skills */
+.index{margin-top:36px;font-size:20px;font-weight:600;text-wrap:balance}
+/* Skills: names on the left, where they were used on the right */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:20px}
+.skills li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 28px;padding:18px 0;border-top:var(--px) solid var(--dim);align-items:baseline}
+.skills b{font:600 28px/1.1 var(--display)}
+
+/* Footer, shared by every page: same look as the header, lined up with the sections above */
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 32px;padding:20px max(5vw,16px,50% - 580px);font:600 24px/1.2 var(--display)}
+footer div{display:flex;flex-wrap:wrap;gap:0 32px}
+footer a,footer span{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+footer a{text-decoration:none}
+footer a:not(:hover){color:var(--ink)}
+
+@media(max-width:1199px){.career{grid-template-columns:minmax(0,1fr)}.keys{max-width:680px}}
+@media(max-width:380px){.top{column-gap:0}.top a{padding:0 10px;font-size:24px}.top .home{margin-left:-10px}#theme{margin-left:0}}
+@media(max-width:899px){
+  .hero>div{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .band{padding-block:40px}
+  footer,footer div{flex-direction:column;align-items:flex-start}
+  .split,.job,.cvhead,.skills li,.work li{grid-template-columns:minmax(0,1fr)}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .career{margin-inline:-4px 4px;padding:18px 14px}
+  .keys{grid-template-columns:10px repeat(var(--years,15),minmax(0,1fr));gap:3px}
+  .keys u{display:none}
+  .career b{font-size:23px}
+  .career .long{font-size:20px}
+  .career .dates{grid-column:1/-1;text-align:left}
+}
+
+/* Printing or saving the CV as PDF: black on white, in both themes */
+@media print{
+  :root,:root[data-theme]{color-scheme:light;--bg:#fff;--panel:#fff;--dim:#ddd;--mid:#999;--green:#0a4a94;--bright:#0a4a94;--ink:#000}
+  body{font-size:11pt}.top,.career,footer{display:none}.list li{background:none;box-shadow:none;border:2px solid var(--dim)}.band{padding:12px 0}.job{padding-block:14px;break-inside:avoid}.work li,.top3 li{break-inside:avoid}
+  .top3 .state{background:none;color:var(--green);padding-bottom:0;margin-bottom:8px}
+}

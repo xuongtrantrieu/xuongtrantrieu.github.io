@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tran Trieu Xuong</title>
+<meta name="claude:search" content="Personal website of Tran Trieu Xuong, a senior Python backend developer in Ho Chi Minh City. Bright 3D-looking pixel art on sky blue and white, or night blue in the dark theme, with a home page showing a small room on a floating island where the cat and the lamp can be clicked, and a separate CV page covering jobs, skills and education. Also known as a portfolio, resume or personal site.">
+<meta name="description" content="Senior Python backend developer in Ho Chi Minh City.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- Link preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tran Trieu Xuong">
+<meta property="og:description" content="Senior Python backend developer in Ho Chi Minh City. I work on the backend of Parcel Monitor, a parcel tracking product for shoppers, at Parcel Perform.">
+<meta property="og:image" content="https://xuongtrantrieu.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Handjet:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="index.html">Tran Trieu Xuong</a>
+  <!-- Site menu: add one link per new page, in every page's header -->
+  <nav aria-label="Site">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="cv.html">CV</a>
+    <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false" hidden><svg class="moon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM0 7h5v1h-5zM10 7h1v1h-1zM1 8h5v1h-5zM8 8h3v1h-3zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/></svg><svg class="sun" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM9 1h2v1h-2zM1 2h2v1h-2zM9 2h2v1h-2zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM1 9h2v1h-2zM9 9h2v1h-2zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM5 11h2v1h-2z"/></svg></button>
+  </nav>
+</header>
+<main>
+<section class="band hero">
+  <div>
+    <div class="intro">
+      <h1>Tran Trieu Xuong</h1>
+      <p class="role">Senior Python backend developer in Ho Chi Minh City</p>
+      <p>I work on the backend of Parcel Monitor, a parcel tracking product for shoppers, at Parcel Perform, now Perform.AI.</p>
+      <div class="row"><a class="btn" href="cv.html">Read my CV</a><a class="btn alt" href="https://github.com/xuongtrantrieu">GitHub</a></div>
+    </div>
+    <div class="scene">
+      <canvas id="scene" role="img" aria-label="Pixel art: a small open room on a grassy island, with a developer at a laptop, a server rack, parcels and a cat"></canvas>
+      <button id="lamp" aria-label="Turn the lamp on or off" aria-pressed="false"></button>
+      <button id="cat" aria-label="Pet the cat"></button>
+      <p id="say" role="status">Psst, click me</p>
+    </div>
+  </div>
+</section>
+<section class="band panel">
+  <div class="split">
+    <div><h2>What I work on</h2><p style="margin-top:12px">Parcel Perform turns shipment tracking data into one standard format, updated in real time.</p></div>
+    <ul class="list">
+      <li><b>Parcel Monitor</b><p>Parcel tracking for shoppers. I work on accounts and sign-in, emails, push notifications and product recommendations.</p></li>
+      <li><b>Internal tools for sales and marketing</b><p>Reviewing email campaigns, making landing pages, and letting people who do not code build admin pages with an AI tool.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Ho Chi Minh City</span>
+  <div>
+    <a href="mailto:xuong.trantrieu@gmail.com">xuong.trantrieu@gmail.com</a>
+    <a href="https://github.com/xuongtrantrieu">github.com/xuongtrantrieu</a>
+  </div>
+</footer>
+<script src="js/pixel.js"></script>
+</body>
+</html>

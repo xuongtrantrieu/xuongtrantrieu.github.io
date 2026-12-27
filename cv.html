@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CV of Tran Trieu Xuong</title>
+<meta name="claude:search" content="Personal website of Tran Trieu Xuong, a senior Python backend developer in Ho Chi Minh City. Bright 3D-looking pixel art on sky blue and white, or night blue in the dark theme, with a home page showing a small room on a floating island where the cat and the lamp can be clicked, and a separate CV page covering jobs, skills and education. Also known as a portfolio, resume or personal site.">
+<meta name="description" content="CV of Tran Trieu Xuong, senior Python backend developer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<!-- Link preview -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="CV of Tran Trieu Xuong">
+<meta property="og:description" content="Senior Python backend developer: jobs, skills and education.">
+<meta property="og:image" content="https://xuongtrantrieu.github.io/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Handjet:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="index.html">Tran Trieu Xuong</a>
+  <!-- Site menu: add one link per new page, in every page's header -->
+  <nav aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="cv.html" aria-current="page">CV</a>
+    <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false" hidden><svg class="moon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h4v1h-4zM2 1h4v1h-4zM1 2h4v1h-4zM1 3h3v1h-3zM0 4h4v1h-4zM0 5h4v1h-4zM0 6h4v1h-4zM0 7h5v1h-5zM10 7h1v1h-1zM1 8h5v1h-5zM8 8h3v1h-3zM1 9h10v1h-10zM2 10h8v1h-8zM4 11h4v1h-4z"/></svg><svg class="sun" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h2v1h-2zM1 1h2v1h-2zM5 1h2v1h-2zM9 1h2v1h-2zM1 2h2v1h-2zM9 2h2v1h-2zM4 3h4v1h-4zM3 4h6v1h-6zM0 5h2v1h-2zM3 5h6v1h-6zM10 5h2v1h-2zM0 6h2v1h-2zM3 6h6v1h-6zM10 6h2v1h-2zM3 7h6v1h-6zM4 8h4v1h-4zM1 9h2v1h-2zM9 9h2v1h-2zM1 10h2v1h-2zM5 10h2v1h-2zM9 10h2v1h-2zM5 11h2v1h-2z"/></svg></button>
+  </nav>
+</header>
+<main>
+<section class="band">
+  <div class="cvhead">
+    <div>
+      <h1>Tran Trieu Xuong</h1>
+      <p class="role">Senior Python backend developer</p>
+      <p>Python backend developer since 2018. I work through AI coding agents every day: I design, direct and check the work, and I still write code.</p>
+    </div>
+    <div class="facts"><span>Ho Chi Minh City</span><a href="mailto:xuong.trantrieu@gmail.com">xuong.trantrieu@gmail.com</a><a href="https://github.com/xuongtrantrieu">github.com/xuongtrantrieu</a></div>
+  </div>
+  <p class="index">I don’t keep every detail in my head. I know what exists, what goes wrong and where to look, and I check what the agents write.</p>
+  <ul class="skills">
+    <li><b>Python, Django, Postgres</b><p>My main tools. I build REST APIs and write automated tests along with the features.</p></li>
+    <li><b>Kafka</b><p>Events between backend services.</p></li>
+    <li><b>Redis</b><p>Caching in backend services.</p></li>
+    <li><b>ClickHouse, Debezium</b><p>Copying product data into an analytics database.</p></li>
+  </ul>
+  <!-- Month board: one key per month, colored by job. js/pixel.js draws the keys from data-start and data-end (first and last month,
+       an empty end means now) and keeps the times that run to now up to date. The two blues are the two positions at one company. -->
+  <div class="career">
+    <canvas id="climber" aria-hidden="true"></canvas>
+    <div>
+      <p>One square is one month.</p>
+      <div class="keys" id="keys" aria-hidden="true"></div>
+    </div>
+    <ol aria-label="Career, newest to oldest, with the time in each position">
+      <li class="company">
+        <p><b>Parcel Perform</b><span class="long" data-from="2021-06">5 years 7 months</span><span>Now Perform.AI. Two positions, same company.</span></p>
+        <ol>
+          <li><a href="#parcel-perform" data-start="2025-01" data-end="" style="--c:var(--mid)"><b>Senior backend developer</b><span class="long" data-from="2025-01">2 years</span><span class="dates">January 2025 to now</span></a></li>
+          <li><a href="#parcel-perform" data-start="2021-06" data-end="2024-12" style="--c:var(--dim)"><b>Backend developer</b><span class="long">3 years 7 months</span><span class="dates">June 2021 to December 2024</span></a></li>
+        </ol>
+      </li>
+      <li><a href="#backend-2021" data-start="2021-01" data-end="2021-06" style="--c:var(--ink)"><b>Backend developer</b><span class="long">6 months</span><span class="dates">January 2021 to June 2021</span></a></li>
+      <li><a href="#geoguard" data-start="2019-09" data-end="2020-12" style="--c:var(--grass)"><b>Backend developer</b><span class="long">1 year 4 months</span><span>GeoGuard</span><span class="dates">September 2019 to December 2020</span></a></li>
+      <li><a href="#amaris" data-start="2018-04" data-end="2019-08" style="--c:var(--yellow)"><b>Backend developer</b><span class="long">1 year 5 months</span><span>Amaris</span><span class="dates">April 2018 to August 2019</span></a></li>
+      <li><a href="#siliconprime" data-start="2014-08" data-end="2017-04" style="--c:var(--cyan)"><b>Manual tester</b><span class="long">2 years 9 months</span><span>SiliconPrime</span><span class="dates">August 2014 to April 2017</span></a></li>
+      <li><a href="#gameloft" data-start="2012-08" data-end="2014-08" style="--c:var(--red)"><b>Game tester</b><span class="long">2 years 1 month</span><span>Gameloft</span><span class="dates">August 2012 to August 2014</span></a></li>
+    </ol>
+  </div>
+</section>
+<section class="band panel" id="best">
+  <h2>Best work</h2>
+  <ul class="list top3">
+    <li><b>Daily summary emails stopped reaching many users</b><p>The sending service ran out of memory and kept restarting. I made it read data in small pieces, capped how much work waits in line, and gave it more memory. I also made the run faster by handling more users in each round.</p><p class="state">Problem, fixed</p></li>
+    <li><b>One broken webhook address could hold up everyone's webhook notifications</b><p>A customer's receiving link that kept failing slowed the others down. I moved failing links into their own lane so healthy ones keep flowing, with an alert when one is blocked or unblocked.</p><p class="state">Problem, fixed</p></li>
+  </ul>
+</section>
+<section class="band" id="ai">
+  <div class="split">
+    <h2>Working with AI coding agents</h2>
+    <ul class="dots big"><li>I run much of my ticket work through AI coding agents, with automatic review passes on the result.</li><li>I built my own tools for this: scripts, safety checks that stop an agent before a wrong step, skills the agents follow, and a terminal dashboard to track tickets.</li><li>When an agent gets something wrong, I turn the lesson into a rule, a skill or a check, so it is less likely to happen again.</li><li>I hosted a session to show my team how I work this way.</li></ul>
+  </div>
+</section>
+<section class="band panel" id="parcel-perform">
+  <div class="split">
+    <div><h2>Parcel Perform</h2><p>Now Perform.AI</p><p class="when">June 2021 to now<span class="long" data-from="2021-06">5 years 7 months</span></p></div>
+    <div>
+      <p>Two positions at the same company: <span class="when">Senior Python backend developer</span> since January 2025, and Python backend developer before that.</p>
+      <p style="margin-top:12px">Parcel Perform turns shipment tracking data into one standard format, updated in real time.</p>
+      <ul class="dots">
+        <li><b>Parcel Monitor:</b> parcel tracking for shoppers. I work mostly on its backend: accounts and sign-in, emails, push notifications and product recommendations.</li>
+        <li><b>Internal tools for sales and marketing:</b> email campaigns, landing pages and admin pages.</li>
+        <li><b>Notification center:</b> I worked on it heavily from 2021 to 2023: sending by email, SMS, webhook and more.</li>
+        <li><b>Earlier:</b> a Shopify app for small merchants.</li>
+      </ul>
+    </div>
+  </div>
+  <details class="fold">
+    <summary><b>3 more things I designed or built</b></summary>
+    <ul class="work">
+      <li><b>A platform for people who do not code</b><p>They build internal admin pages with an AI tool. I wrote the technical design and a plan to roll it out in steps.</p><span class="state">Design, recently shipped</span></li>
+      <li><b>A tool to review and send sales emails</b><p>I wrote the technical design as lead backend author. Delivery notices can arrive late or out of order, so I added a rule that keeps each email's newest true status.</p><span class="state">Design, shipped</span></li>
+      <li><b>Rebuilding how notifications are sent</b><p>One shared shape for email, SMS, webhooks and more, with previews built by the same code as real sending.</p><span class="state">Built, shipped</span></li>
+    </ul>
+  </details>
+</section>
+<section class="band" id="earlier">
+  <h2>Earlier jobs</h2>
+  <div class="folds">
+  <div class="fold" id="backend-2021"><div><b>Backend developer</b><span></span><span class="when">January 2021 to June 2021<span class="long">6 months</span></span></div></div>
+  <details class="fold" id="geoguard">
+    <summary><b>GeoGuard</b><span>Backend developer</span><span class="when">September 2019 to December 2020<span class="long">1 year 4 months</span></span></summary>
+    <p>I rebuilt and extended the shared code behind daily, weekly and monthly customer reports. I also made it quick for users to set up a report, without writing it from scratch.</p>
+  </details>
+  <details class="fold" id="amaris">
+    <summary><b>Amaris</b><span>Backend developer</span><span class="when">April 2018 to August 2019<span class="long">1 year 5 months</span></span></summary>
+    <p>I built the extended billing part of a customer system for an energy company: contracts, pricing, billing, payments and credit control.</p>
+  </details>
+  <details class="fold" id="siliconprime">
+    <summary><b>SiliconPrime Technologies</b><span>Manual tester</span><span class="when">August 2014 to April 2017<span class="long">2 years 9 months</span></span></summary>
+    <p>I wrote test plans and schedules, ran the tests by hand, helped the team solve problems, and handled small IT tasks.</p>
+  </details>
+  <div class="fold" id="gameloft"><div><b>Gameloft</b><span>Game tester</span><span class="when">August 2012 to August 2014<span class="long">2 years 1 month</span></span></div></div>
+  </div>
+</section>
+<section class="band panel" id="education">
+  <div class="split">
+    <h2>Education</h2>
+    <div><h3>Open University, Ho Chi Minh City</h3><p style="margin-top:6px">Bachelor of Information Technology, <span class="when">2007 to 2011</span></p></div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>Ho Chi Minh City</span>
+  <div>
+    <a href="mailto:xuong.trantrieu@gmail.com">xuong.trantrieu@gmail.com</a>
+    <a href="https://github.com/xuongtrantrieu">github.com/xuongtrantrieu</a>
+  </div>
+</footer>
+<script src="js/pixel.js"></script>
+<script>
+// A job on the month board that leads to a closed job opens it
+{
+  const open = () => { const e = document.getElementById(location.hash.slice(1)); if (e && e.matches('details')) e.open = true; };
+  addEventListener('hashchange', open);
+  document.querySelectorAll('.career a').forEach(a => a.addEventListener('click', () => { const e = document.querySelector(a.hash); if (e && e.matches('details')) e.open = true; }));
+  open();
+}
+</script>
+</body>
+</html>
